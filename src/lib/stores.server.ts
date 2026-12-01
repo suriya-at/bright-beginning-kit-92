@@ -151,7 +151,7 @@ export function epicOffer(id: string): Promise<EpicOffer | null> {
       getJson(`${EGDATA()}/offers/${encodeURIComponent(id)}?country=${REGION.epicCountry}`) as Promise<EpicOffer>,
       (getJson(`${EGDATA()}/offers/${encodeURIComponent(id)}/price?country=${REGION.epicCountry}`) as Promise<EpicOffer["price"]>).catch(() => null),
     ]);
-    return offer?.id ? { ...offer, price } : null;
+    return offer?.id ? { ...offer, price: price ?? null } : null;
   });
 }
 
