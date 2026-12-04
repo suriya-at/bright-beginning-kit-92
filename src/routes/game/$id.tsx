@@ -1,3 +1,4 @@
+import { PriceAlertForm } from "@/components/PriceAlertForm";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, Monitor, Scale, Users } from "lucide-react";
@@ -98,9 +99,53 @@ function GamePage() {
           )}
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          <StoreCard store="steam" price={g.steam} isBest={both && v.kind === "best" && v.store === "steam"} error={data.errors.includes("steam")} />
-          <StoreCard store="epic" price={g.epic} isBest={both && v.kind === "best" && v.store === "epic"} error={data.errors.includes("epic")} />
-        </div>
+  <StoreCard
+    store="steam"
+    price={g.steam}
+    isBest={both && v.kind === "best" && v.store === "steam"}
+    error={data.errors.includes("steam")}
+  />
+
+  <StoreCard
+    store="epic"
+    price={g.epic}
+    isBest={both && v.kind === "best" && v.store === "epic"}
+    error={data.errors.includes("epic")}
+  />
+</div>
+
+{/* Price Alerts */}
+<div className="mt-8">
+  <h2 className="mb-4 text-2xl font-bold">Price Alerts</h2>
+
+  <p className="mb-5 text-sm text-muted-foreground">
+    Set your target price and get notified when the game becomes cheaper.
+  </p>
+
+  <div className="grid gap-4 md:grid-cols-2">
+    <PriceAlertForm
+      gameId={g.id}
+      gameTitle={g.title}
+      store="steam"
+      currentPrice={
+        g.steam && g.steam.status !== "no-price"
+          ? g.steam.final
+          : null
+      }
+    />
+
+    <PriceAlertForm
+      gameId={g.id}
+      gameTitle={g.title}
+      store="epic"
+      currentPrice={
+        g.epic && g.epic.status !== "no-price"
+          ? g.epic.final
+          : null
+      }
+    />
+  </div>
+</div>
       </section>
     </main>
   );

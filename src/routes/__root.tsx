@@ -175,7 +175,7 @@ function RootComponent() {
               >
                 Home
               </Link>
-              <Link
+               <Link
                 to="/search"
                 search={{ q: "" }}
                 className="rounded-lg px-3 py-2 text-muted-foreground hover:text-foreground"
@@ -183,6 +183,41 @@ function RootComponent() {
               >
                 Search
               </Link>
+                            <Link
+                to="/wishlist"
+                className="rounded-lg px-3 py-2 text-muted-foreground hover:text-foreground"
+                activeProps={{ className: "text-foreground" }}
+              >
+                Wishlist
+              </Link>
+              <Link
+  to="/profile"
+  className="rounded-lg px-3 py-2 text-muted-foreground hover:text-foreground"
+  activeProps={{ className: "text-foreground" }}
+>
+  Profile
+</Link>
+
+<Link
+  to="/alerts"
+  className="rounded-lg px-3 py-2 text-muted-foreground hover:text-foreground"
+  activeProps={{ className: "text-foreground" }}
+>
+  Alerts
+</Link>
+<Link
+  to="/notifications"
+  className="rounded-lg px-3 py-2 text-muted-foreground hover:text-foreground"
+  activeProps={{ className: "text-foreground" }}
+>
+  Notifications
+</Link>
+<Link
+  to="/push"
+  className="text-sm font-medium transition-colors hover:text-primary"
+>
+  Push Notifications
+</Link>
             </nav>
           </div>
         </header>
